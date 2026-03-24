@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW Museum | Elisa KI-Concierge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bmw-blue: #1C69D4;
+    --bmw-blue-deep: #0A3A7D;
+    --bmw-blue-glow: #4A9AFF;
+    --bmw-white: #1A1A1F;
+    --bmw-silver: #4A4F5C;
+    --bmw-dark: #FFFFFF;
+    --bmw-surface: #F5F5F7;
+    --bmw-surface-2: #EBEBEF;
+    --bmw-surface-3: #E0E0E6;
+    --bmw-border: rgba(0,0,0,0.08);
+    --bmw-text-muted: #8A8F9C;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 2px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bmw-dark);
+    color: var(--bmw-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── GRAIN OVERLAY ─── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(40px) saturate(1.4);
+    -webkit-backdrop-filter: blur(40px) saturate(1.4);
+    background: rgba(255,255,255,0.85);
+    border-bottom: 1px solid var(--bmw-border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .bmw-roundel {
+    width: 42px;
+    height: 42px;
+    position: relative;
+  }
+
+  .bmw-roundel svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nav-wordmark {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--bmw-white);
+  }
+
+  .nav-wordmark span {
+    color: var(--bmw-text-muted);
+    font-weight: 300;
+    margin-left: 8px;
+    letter-spacing: 0.15em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bmw-silver);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover { color: var(--bmw-white); }
+
+  .nav-cta {
+    padding: 10px 24px;
+    background: var(--bmw-blue);
+    color: white !important;
+    border-radius: var(--radius);
+    font-weight: 500;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--bmw-blue-deep) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 160px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(28,105,212,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 40% at 30% 100%, rgba(28,105,212,0.04) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: var(--bmw-surface-2);
+    border: 1px solid var(--bmw-border);
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bmw-silver);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-badge .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--bmw-blue);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 7vw, 6.4rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--bmw-blue);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--bmw-silver);
+    max-width: 560px;
+    margin: 0 auto 56px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-metrics {
+    display: flex;
+    justify-content: center;
+    gap: 64px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .metric {
+    text-align: center;
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: 42px;
+    color: var(--bmw-white);
+    line-height: 1;
+  }
+
+  .metric-value span {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--bmw-blue);
+    letter-spacing: 0.08em;
+    margin-left: 2px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bmw-text-muted);
+    margin-top: 8px;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .hero-scroll span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bmw-text-muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--bmw-blue), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bmw-blue);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--bmw-silver);
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ─── DEMO SECTION ─── */
+  .demo-section {
+    padding: 120px 80px 140px;
+    position: relative;
+  }
+
+  .demo-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .demo-header .section-desc {
+    margin: 0 auto;
+  }
+
+  .demo-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    position: relative;
+  }
+
+  .demo-container::before {
+    content: 'VS';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--bmw-text-muted);
+    background: var(--bmw-dark);
+    padding: 16px 12px;
+    z-index: 2;
+  }
+
+  .widget-col {
+    position: relative;
+    min-height: 620px;
+    padding: 12px;
+    background: var(--bmw-surface);
+    border: 1px solid var(--bmw-border);
+    border-radius: 8px;
+  }
+
+  .widget-label {
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bmw-silver);
+  }
+
+  .widget-label strong {
+    color: var(--bmw-white);
+    font-size: 18px;
+    display: block;
+    margin-top: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .widget-frame {
+    width: 100%;
+    max-width: 450px;
+    height: 600px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* ─── FEATURES ─── */
+  .features-section {
+    padding: 120px 48px;
+    border-top: 1px solid var(--bmw-border);
+  }
+
+  .features-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--bmw-border);
+    border: 1px solid var(--bmw-border);
+  }
+
+  .feature-card {
+    background: var(--bmw-surface);
+    padding: 48px 36px;
+    transition: background 0.4s;
+  }
+
+  .feature-card:hover {
+    background: var(--bmw-surface-2);
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 24px;
+    color: var(--bmw-blue);
+  }
+
+  .feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--bmw-text-muted);
+    font-weight: 300;
+  }
+
+  /* ─── SPEED COMPARISON BAR ─── */
+  .speed-section {
+    padding: 120px 48px;
+    border-top: 1px solid var(--bmw-border);
+  }
+
+  .speed-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .speed-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .speed-header .section-desc {
+    margin: 0 auto;
+  }
+
+  .speed-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .speed-bar-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 80px;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .bar-label {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--bmw-silver);
+    text-align: right;
+  }
+
+  .bar-track {
+    height: 6px;
+    background: var(--bmw-surface-2);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bar-fill.animated {
+    transform: scaleX(1);
+  }
+
+  .bar-fill.standard {
+    width: 50%;
+    background: linear-gradient(90deg, var(--bmw-silver), rgba(192,198,204,0.6));
+  }
+
+  .bar-fill.premium-bar {
+    width: 100%;
+    background: linear-gradient(90deg, var(--bmw-blue), var(--bmw-blue-glow));
+    box-shadow: 0 0 16px rgba(28,105,212,0.3);
+  }
+
+  .bar-value {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bmw-text-muted);
+  }
+
+  .bar-value.highlight {
+    color: var(--bmw-blue);
+  }
+
+  /* ─── SOCIAL PROOF ─── */
+  .social-proof-section {
+    padding: 120px 80px;
+    border-top: 1px solid var(--bmw-border);
+  }
+
+  .social-proof-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .social-proof-header .section-desc {
+    margin: 0 auto;
+  }
+
+  /* ─── SUCCESS STORIES ─── */
+  .success-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .success-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bmw-surface);
+    border: 1px solid var(--bmw-border);
+    border-radius: 4px;
+    padding: 56px 64px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .success-content {
+    min-width: 0;
+  }
+
+  .success-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    background: rgba(62,207,113,0.1);
+    border: 1px solid rgba(62,207,113,0.2);
+    border-radius: 100px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3ECF71;
+    margin-bottom: 20px;
+  }
+
+  .success-quote {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: var(--bmw-white);
+  }
+
+  .success-detail {
+    font-size: 14px;
+    color: var(--bmw-text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .success-metric {
+    text-align: center;
+    padding: 32px 40px;
+    border-left: 1px solid var(--bmw-border);
+  }
+
+  .success-metric-value {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: var(--bmw-blue);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .success-metric-currency {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--bmw-silver);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .success-metric-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bmw-text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .social-proof-section { padding: 80px 24px; }
+    .success-card {
+      grid-template-columns: 1fr;
+      padding: 36px 28px;
+    }
+    .success-metric {
+      border-left: none;
+      border-top: 1px solid var(--bmw-border);
+      padding: 24px 0 0;
+    }
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 160px 48px;
+    text-align: center;
+    position: relative;
+    border-top: 1px solid var(--bmw-border);
+  }
+
+  .cta-section .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(28,105,212,0.06) 0%, transparent 70%);
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    margin-bottom: 24px;
+    line-height: 1.1;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--bmw-blue);
+  }
+
+  .cta-desc {
+    font-size: 16px;
+    color: var(--bmw-silver);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .btn-primary {
+    padding: 14px 36px;
+    background: var(--bmw-blue);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--bmw-blue-deep);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--bmw-silver);
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(0,0,0,0.25);
+    color: var(--bmw-white);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 48px;
+    border-top: 1px solid var(--bmw-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--bmw-text-muted);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+    color: var(--bmw-text-muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--bmw-silver); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @keyframes scrollPulse {
+    0% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 0.3; transform: scaleY(0.6); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 140px 24px 80px; }
+    .hero-metrics { gap: 32px; }
+    .demo-section { padding: 80px 16px 100px; }
+    .demo-container {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .demo-container::before {
+      display: none;
+    }
+    .features-grid { grid-template-columns: 1fr; }
+    .speed-bar-row {
+      grid-template-columns: 100px 1fr 60px;
+      gap: 12px;
+    }
+    .features-section,
+    .speed-section,
+    .cta-section { padding: 80px 24px; }
+    footer {
+      flex-direction: column;
+      gap: 24px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-metrics { flex-direction: column; gap: 24px; }
+    .metric-value { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">
+    <div class="bmw-roundel">
+      <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="48" cy="48" r="47" stroke="#1A1A1F" stroke-width="2"/>
+        <circle cx="48" cy="48" r="40" stroke="#1A1A1F" stroke-width="1.5"/>
+        <path d="M48 8 A40 40 0 0 1 88 48 L48 48 Z" fill="#1C69D4"/>
+        <path d="M8 48 A40 40 0 0 1 48 8 L48 48 Z" fill="#E0E0E6"/>
+        <path d="M48 88 A40 40 0 0 1 8 48 L48 48 Z" fill="#1C69D4"/>
+        <path d="M88 48 A40 40 0 0 1 48 88 L48 48 Z" fill="#E0E0E6"/>
+      </svg>
+    </div>
+    <div class="nav-wordmark">BMW <span>Museum</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#demo">Live-Demo</a>
+    <a href="#features">Funktionen</a>
+    <a href="#speed">Leistung</a>
+    <a href="https://calendar.app.google/tWFBKqLhyKRQNfnt9" target="_blank" class="nav-cta">Demo buchen</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      KI-gestütztes Museumserlebnis
+    </div>
+    <h1>Das ist <em>Elisa</em>,<br>Ihre Museumsführerin</h1>
+    <p class="hero-sub">Intelligente Concierge für das BMW Museum. Optimiert für Geschwindigkeit, Präzision und die nahtlose Vermittlung von Automobilgeschichte — in jeder Sprache.</p>
+    <div class="hero-metrics">
+      <div class="metric">
+        <div class="metric-value">500<span>TPS</span></div>
+        <div class="metric-label">Standard-Geschwindigkeit</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">1,000<span>TPS</span></div>
+        <div class="metric-label">Premium-Geschwindigkeit</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">&lt;200<span>ms</span></div>
+        <div class="metric-label">Erste Antwort</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scrollen</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── DEMO ─── -->
+<section class="demo-section" id="demo">
+  <div class="demo-header">
+    <p class="section-label">Live-Vergleich</p>
+    <h2 class="section-title">Geschwindigkeit, die man sieht</h2>
+    <p class="section-desc">Gleiche Intelligenz, unterschiedlicher Durchsatz. Klicken Sie auf jedes Widget und erleben Sie den Unterschied, den Tokens pro Sekunde ausmachen.</p>
+  </div>
+
+  <div class="demo-container">
+    <div class="widget-col">
+      <div class="widget-label">Standard <strong>500 TPS</strong></div>
+      <iframe class="widget-frame" srcdoc="<!DOCTYPE html>
+<html><head><meta charset=&quot;UTF-8&quot;></head><body>
+<script
+  src=&quot;https://cdn.jsdelivr.net/gh/PUNKU-AI/punku-embedded-chat/dist/build/static/js/bundle.min.js&quot;>
+</script>
+<punku-chat
+    window_title=&quot;Elisa (AI)&quot;
+    flow_id=&quot;197ee357-c967-4456-8c07-1e3fc0eef74d&quot;
+    host_url=&quot;https://app.punku.ai&quot;
+    api_key=&quot;sk-GqqEexU8zLeBAVH56DIx6SFfNt8QZGcLQhINAGjTMKM&quot;
+    theme=&quot;default&quot;
+    chat_position=&quot;bottom-right&quot;
+    placeholder=&quot;Fragen Sie mich zu Tickets, Führungen, etc.&quot;
+    welcome_message=&quot;Hallo! 👋 Ich bin Elisa, Ihre digitale Assistentin für die BMW Welt und das BMW Museum in München. Ob Tickets, Führungen, Workshops oder Ausstellungen – ich helfe Ihnen gerne, Ihren Besuch zu planen! Was kann ich für Sie tun?&quot;
+    loading_messages='[&quot;Starte den Motor...&quot;,&quot;Blättere durch 100 Jahre BMW Geschichte...&quot;,&quot;Schaue in unseren Ausstellungen nach...&quot;,&quot;Prüfe die aktuellen Informationen...&quot;,&quot;Suche die besten Erlebnisse für Sie...&quot;,&quot;Navigiere durch die BMW Welt...&quot;,&quot;Schalte einen Gang hoch...&quot;]'
+    height=&quot;500&quot;
+    width=&quot;400&quot;
+    start_open=&quot;false&quot;
+    bottom_offset=&quot;20&quot;
+    closed_widget_hint_text=&quot;Fragen Sie mich zu Tickets, Führungen, Öffnungszeiten...&quot;
+    show_closed_widget_hint=&quot;true&quot;
+    closed_widget_hint_position=&quot;top&quot;
+    closed_widget_hint_auto_hide_ms=&quot;5000&quot;
+    closed_widget_hint_text_color=&quot;#0066b1&quot;
+    bot_message_color=&quot;#0066b1&quot;
+    bot_message_text_color=&quot;#FFFFFF&quot;
+    user_message_color=&quot;#6f6f6f&quot;
+    link_color=&quot;#FFFFFF&quot;
+    chat_trigger_style='{&quot;backgroundColor&quot;:&quot;#0066b1&quot;}'
+    send_button_style='{&quot;backgroundColor&quot;:&quot;#0066b1&quot;}'
+    bot_message_style='{&quot;backgroundColor&quot;:&quot;#0066b1&quot;,&quot;color&quot;:&quot;#FFFFFF&quot;}'
+    user_message_style='{&quot;backgroundColor&quot;:&quot;#6f6f6f&quot;}'
+    header_icon_name=&quot;Car&quot;>
+</punku-chat>
+</body></html>"></iframe>
+    </div>
+    <div class="widget-col">
+      <div class="widget-label">Premium <strong>1,000 TPS</strong></div>
+      <iframe class="widget-frame" srcdoc="<!DOCTYPE html>
+<html><head><meta charset=&quot;UTF-8&quot;></head><body>
+<script
+  src=&quot;https://cdn.jsdelivr.net/gh/PUNKU-AI/punku-embedded-chat/dist/build/static/js/bundle.min.js&quot;>
+</script>
+<punku-chat
+    window_title=&quot;Elisa (AI)&quot;
+    flow_id=&quot;5d400e79-7ab8-45fe-a0af-972fa24a6fc1&quot;
+    host_url=&quot;https://app.punku.ai&quot;
+    api_key=&quot;sk-hoizDc_QJzT3jxQOVtlIIw9tQm3ZuphqGjryvVK91rY&quot;
+    theme=&quot;default&quot;
+    chat_position=&quot;bottom-right&quot;
+    placeholder=&quot;Fragen Sie mich zu Tickets, Führungen, etc.&quot;
+    welcome_message=&quot;Hallo! 👋 Ich bin Elisa, Ihre digitale Assistentin für die BMW Welt und das BMW Museum in München. Ob Tickets, Führungen, Workshops oder Ausstellungen – ich helfe Ihnen gerne, Ihren Besuch zu planen! Was kann ich für Sie tun?&quot;
+    loading_messages='[&quot;Starte den Motor...&quot;,&quot;Blättere durch 100 Jahre BMW Geschichte...&quot;,&quot;Schaue in unseren Ausstellungen nach...&quot;,&quot;Prüfe die aktuellen Informationen...&quot;,&quot;Suche die besten Erlebnisse für Sie...&quot;,&quot;Navigiere durch die BMW Welt...&quot;,&quot;Schalte einen Gang hoch...&quot;]'
+    height=&quot;500&quot;
+    width=&quot;400&quot;
+    start_open=&quot;false&quot;
+    bottom_offset=&quot;20&quot;
+    closed_widget_hint_text=&quot;Fragen Sie mich zu Tickets, Führungen, Öffnungszeiten...&quot;
+    show_closed_widget_hint=&quot;true&quot;
+    closed_widget_hint_position=&quot;top&quot;
+    closed_widget_hint_auto_hide_ms=&quot;5000&quot;
+    closed_widget_hint_text_color=&quot;#0066b1&quot;
+    bot_message_color=&quot;#0066b1&quot;
+    bot_message_text_color=&quot;#FFFFFF&quot;
+    user_message_color=&quot;#6f6f6f&quot;
+    link_color=&quot;#FFFFFF&quot;
+    chat_trigger_style='{&quot;backgroundColor&quot;:&quot;#0066b1&quot;}'
+    send_button_style='{&quot;backgroundColor&quot;:&quot;#0066b1&quot;}'
+    bot_message_style='{&quot;backgroundColor&quot;:&quot;#0066b1&quot;,&quot;color&quot;:&quot;#FFFFFF&quot;}'
+    user_message_style='{&quot;backgroundColor&quot;:&quot;#6f6f6f&quot;}'
+    header_icon_name=&quot;Car&quot;>
+</punku-chat>
+</body></html>"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section class="features-section" id="features">
+  <div style="text-align:center; margin-bottom:72px;">
+    <p class="section-label">Funktionen</p>
+    <h2 class="section-title">Entwickelt für Höchstleistung</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <h3>Blitzschnelle Inferenz</h3>
+      <p>500 TPS Standard-Durchsatz mit Upgrade-Möglichkeit auf 1.000 TPS für Premium-Erlebnisse, die mit dem Gesprächstempo mithalten.</p>
+    </div>
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <h3>Mehrsprachige Kompetenz</h3>
+      <p>Führt Besucher in über 40 Sprachen mit muttersprachlicher Präzision. Von Deutsch bis Japanisch — jeder Gast fühlt sich willkommen.</p>
+    </div>
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <h3>Museumswissen</h3>
+      <p>Tiefgreifendes Wissen über BMWs über 100-jährige Geschichte. Jede Ausstellung, jedes Modell, jeder technische Meilenstein — sofort abrufbar.</p>
+    </div>
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <h3>Nahtlose Integration</h3>
+      <p>Einbettbar in Kiosks, mobile Apps und Webportale. Eine KI-Concierge, einheitlich an jedem Kontaktpunkt im Museum.</p>
+    </div>
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <h3>Kontextbezogener Dialog</h3>
+      <p>Behält den Gesprächskontext über mehrere Interaktionen hinweg bei. Stellen Sie Rückfragen ganz natürlich — Elisa erinnert sich an Ihr Gespräch.</p>
+    </div>
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <h3>Echtzeit-Analysen</h3>
+      <p>Verfolgen Sie Besucherinteressen, Spitzenzeiten und beliebte Ausstellungen. Datengestützte Erkenntnisse zur kontinuierlichen Verbesserung des Erlebnisses.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SPEED SECTION ─── -->
+<section class="speed-section" id="speed">
+  <div class="speed-container">
+    <div class="speed-header">
+      <p class="section-label">Leistungsstufen</p>
+      <h2 class="section-title">Wählen Sie Ihre Geschwindigkeit</h2>
+      <p class="section-desc">Beide Stufen liefern dieselbe Intelligenz. Premium verdoppelt den Durchsatz für ein spürbar schnelleres, flüssigeres Besuchererlebnis.</p>
+    </div>
+    <div class="speed-bars">
+      <div class="speed-bar-row">
+        <span class="bar-label">Standard</span>
+        <div class="bar-track">
+          <div class="bar-fill standard" id="bar-standard"></div>
+        </div>
+        <span class="bar-value">500 TPS</span>
+      </div>
+      <div class="speed-bar-row">
+        <span class="bar-label">Premium</span>
+        <div class="bar-track">
+          <div class="bar-fill premium-bar" id="bar-premium"></div>
+        </div>
+        <span class="bar-value highlight">1,000 TPS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOCIAL PROOF ─── -->
+<section class="social-proof-section" id="clients">
+  <div class="social-proof-header">
+    <p class="section-label">Vertrauensvolle Partner</p>
+    <h2 class="section-title">Sie sind in guter Gesellschaft</h2>
+    <p class="section-desc">Museen und Kultureinrichtungen in ganz Europa vertrauen bereits auf Elisa, um ihr Besuchererlebnis zu verbessern.</p>
+  </div>
+
+  <div class="success-cards">
+    <div class="success-card">
+      <div class="success-content">
+        <div class="success-badge">Erfolgsgeschichte</div>
+        <h3 class="success-quote">PS.Speicher &mdash; Europas größtes Oldtimer- &amp; Erlebnismuseum</h3>
+        <p class="success-detail">Der PS.Speicher in Einbeck setzte eine KI-Concierge an 5 Standorten mit über 2.500 historischen Fahrzeugen ein. Innerhalb von 2 Monaten generierte die KI direkt Ticketverkäufe — der Beweis, dass intelligente Führung Besucherneugier in Umsatz verwandelt.</p>
+      </div>
+      <div class="success-metric">
+        <div class="success-metric-value">&euro;3.307</div>
+        <div class="success-metric-currency">Ticketverkäufe</div>
+        <div class="success-metric-label">Erste 2 Monate</div>
+      </div>
+    </div>
+
+    <div class="success-card">
+      <div class="success-content">
+        <div class="success-badge">Erfolgsgeschichte</div>
+        <h3 class="success-quote">Swarovski Kristallwelten</h3>
+        <p class="success-detail">KI-Agent „Crystal" bearbeitete 635 Bot-Sitzungen in nur 2 Monaten und sparte 48 Stunden Arbeitsaufwand. Über 30 % der Buchungsanfragen wurden zu abgeschlossenen Checkouts, wobei 56 % der Interaktionen außerhalb der Geschäftszeiten stattfanden.</p>
+      </div>
+      <div class="success-metric">
+        <div class="success-metric-value">30%+</div>
+        <div class="success-metric-currency">Checkout-Konversion</div>
+        <div class="success-metric-label">der Buchungsanfragen</div>
+      </div>
+    </div>
+
+    <div class="success-card">
+      <div class="success-content">
+        <div class="success-badge">Erfolgsgeschichte</div>
+        <h3 class="success-quote">Museum der Illusionen Hamburg</h3>
+        <p class="success-detail">KI-Agent „Illu" beantwortet Besucherfragen, übernimmt Buchungen und Support rund um die Uhr mit einer Automatisierungsrate von 90 %. 2,5 Stunden Personalzeit pro Woche eingespart und neue Einnahmen durch Chat-Verkäufe außerhalb der Öffnungszeiten generiert.</p>
+      </div>
+      <div class="success-metric">
+        <div class="success-metric-value">&euro;2.178</div>
+        <div class="success-metric-currency">Umsatz generiert</div>
+        <div class="success-metric-label">in 4 Monaten</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:48px;">
+    <a href="https://www.punku.ai/de/customers/museums-attractions" target="_blank" style="
+      font-size: 14px;
+      color: var(--bmw-blue);
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--bmw-blue);
+      padding-bottom: 2px;
+      transition: opacity 0.3s;
+    ">Mehr erfahren &rarr;</a>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <p class="section-label">Jetzt starten</p>
+    <h2 class="cta-title">Bereit, das<br><em>Besuchererlebnis</em> zu transformieren?</h2>
+    <p class="cta-desc">Setzen Sie Elisa im BMW Museum ein und bieten Sie erstklassige KI-Führung in der Geschwindigkeit, die Ihre Besucher verdienen.</p>
+    <div class="cta-buttons">
+      <a href="https://calendar.app.google/tWFBKqLhyKRQNfnt9" target="_blank" class="btn-primary">Demo buchen</a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>&copy; 2026 Elisa KI &mdash; Entwickelt für das BMW Museum</p>
+</footer>
+
+<script>
+  // ─── INTERSECTION OBSERVERS ───
+
+  // Animate speed bars on scroll
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.getElementById('bar-standard').classList.add('animated');
+        document.getElementById('bar-premium').classList.add('animated');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  barObserver.observe(document.querySelector('.speed-bars'));
+
+  // Animate features on scroll
+  const featureObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card').forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = `opacity 0.6s ${i * 0.1}s, transform 0.6s ${i * 0.1}s`;
+    featureObserver.observe(card);
+  });
+
+</script>
+</body>
+</html>
